@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PBL Project Hub - สื่อการเรียนรู้โครงงาน ปวส.2</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt & Sarabun -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'Sarabun', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            500: '#0284c7',
+                            600: '#0369a1',
+                            700: '#075985',
+                            800: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .active-tab {
+            border-color: #0284c7;
+            color: #0284c7;
+            background-color: #f0f7ff;
+            font-weight: 600;
+        }
+        /* Custom scrollbar for better UI */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+
+    <!-- Navigation Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-gradient-to-tr from-brand-500 to-brand-700 text-white p-3 rounded-2xl shadow-md shadow-brand-500/20">
+                        <i class="fa-solid fa-graduation-cap text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-semibold text-brand-600 uppercase tracking-wider block">สื่อการสอนแนว PBL</span>
+                        <h1 class="text-xl font-bold text-slate-900 leading-tight">PBL Project Hub: พัฒนาโครงงานระดับ ปวส.2</h1>
+                    </div>
+                </div>
+                <div class="hidden lg:flex items-center space-x-2 text-sm text-slate-500 bg-slate-100 px-3 py-1.5 rounded-full">
+                    <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse mr-1"></span>
+                    <span>สถานะการเรียนรู้: กำลังดำเนินการ</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tab Navigation (Desktop & Tablet) -->
+        <div class="bg-slate-100 border-t border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <nav class="flex overflow-x-auto space-x-1 py-2 -mb-px scrollbar-none" aria-label="Tabs">
+                    <button onclick="switchTab('home')" id="tab-home" class="active-tab flex items-center space-x-2 px-4 py-3 rounded-xl border-b-2 border-transparent text-sm font-medium transition-all duration-200 whitespace-nowrap">
+                        <i class="fa-solid fa-house"></i>
+                        <span>1. หน้าแรก & ปัญหาจุดประกาย</span>
+                    </button>
+                    <button onclick="switchTab('resources')" id="tab-resources" class="flex items-center space-x-2 px-4 py-3 rounded-xl border-b-2 border-transparent text-slate-600 hover:text-brand-600 hover:bg-slate-200/50 text-sm font-medium transition-all duration-200 whitespace-nowrap">
+                        <i class="fa-solid fa-book-open"></i>
+                        <span>2. แหล่งข้อมูล & สื่อศึกษา</span>
+                    </button>
+                    <button onclick="switchTab('discussion')" id="tab-discussion" class="flex items-center space-x-2 px-4 py-3 rounded-xl border-b-2 border-transparent text-slate-600 hover:text-brand-600 hover:bg-slate-200/50 text-sm font-medium transition-all duration-200 whitespace-nowrap">
+                        <i class="fa-solid fa-comments"></i>
+                        <span>3. พื้นที่แลกเปลี่ยนไอเดีย</span>
+                    </button>
+                    <button onclick="switchTab('proposal')" id="tab-proposal" class="flex items-center space-x-2 px-4 py-3 rounded-xl border-b-2 border-transparent text-slate-600 hover:text-brand-600 hover:bg-slate-200/50 text-sm font-medium transition-all duration-200 whitespace-nowrap">
+                        <i class="fa-solid fa-file-pen"></i>
+                        <span>4. เสนอแนวทางแก้ปัญหา</span>
+                    </button>
+                    <button onclick="switchTab('assessment')" id="tab-assessment" class="flex items-center space-x-2 px-4 py-3 rounded-xl border-b-2 border-transparent text-slate-600 hover:text-brand-600 hover:bg-slate-200/50 text-sm font-medium transition-all duration-200 whitespace-nowrap">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                        <span>5. เกณฑ์ & ประเมินตนเอง</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Custom Notification Toast -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-950 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center space-x-3">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+        <span id="toast-message" class="text-sm font-medium">บันทึกข้อมูลเรียบร้อยแล้ว</span>
+    </div>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+
+        <!-- Banner Alert for mobile / Step Tracker Overview -->
+        <div class="bg-gradient-to-r from-brand-600 to-indigo-700 rounded-3xl p-6 sm:p-8 text-white shadow-xl mb-8 relative overflow-hidden">
+            <div class="absolute -right-10 -bottom-10 opacity-10 text-[12rem] pointer-events-none font-bold">PBL</div>
+            <div class="relative z-10">
+                <span class="bg-white/20 text-white text-xs font-semibold px-3 py-1.5 rounded-full inline-block mb-3 backdrop-blur-sm">
+                    หลักสูตรประกาศนียบัตรวิชาชีพชั้นสูง (ปวส.)
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold mb-2 leading-snug">รายวิชาโครงงาน (Project Course)</h2>
+                <p class="text-slate-100 max-w-2xl text-sm sm:text-base leading-relaxed">
+                    เรียนรู้ผ่านสถานการณ์จริงที่เกิดขึ้นในชุมชน บูรณาการทักษะวิชาชีพชั้นสูงเพื่อสร้างสรรค์นวัตกรรม ผลิตภัณฑ์ หรือบริการที่ตอบโจทย์และแก้ปัญหาได้อย่างยั่งยืน
+                </p>
+                
+                <!-- Horizontal Flow Steps Display -->
+                <div class="mt-8 pt-6 border-t border-white/20 grid grid-cols-2 md:grid-cols-5 gap-4">
+                    <div class="bg-white/10 p-3 rounded-xl backdrop-blur-sm border border-white/10">
+                        <span class="text-xs font-bold text-sky-300 block mb-1">ขั้นตอนที่ 1</span>
+                        <p class="text-xs font-semibold">ระบุปัญหาและทำความเข้าใจโจทย์</p>
+                    </div>
+                    <div class="bg-white/10 p-3 rounded-xl backdrop-blur-sm border border-white/10">
+                        <span class="text-xs font-bold text-sky-300 block mb-1">ขั้นตอนที่ 2</span>
+                        <p class="text-xs font-semibold">ศึกษาค้นคว้า และหาความรู้เพิ่มเติม</p>
+                    </div>
+                    <div class="bg-white/10 p-3 rounded-xl backdrop-blur-sm border border-white/10">
+                        <span class="text-xs font-bold text-sky-300 block mb-1">ขั้นตอนที่ 3</span>
+                        <p class="text-xs font-semibold">ระดมความคิด ร่วมแลกเปลี่ยนกับทีม</p>
+                    </div>
+                    <div class="bg-white/10 p-3 rounded-xl backdrop-blur-sm border border-white/10">
+                        <span class="text-xs font-bold text-sky-300 block mb-1">ขั้นตอนที่ 4</span>
+                        <p class="text-xs font-semibold">ออกแบบโครงงานและส่งแบบเสนอ</p>
+                    </div>
+                    <div class="bg-white/10 p-3 rounded-xl backdrop-blur-sm border border-white/10 col-span-2 md:col-span-1">
+                        <span class="text-xs font-bold text-sky-300 block mb-1">ขั้นตอนที่ 5</span>
+                        <p class="text-xs font-semibold">ประเมินผลตนเอง ทบทวนผลงาน</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 1: HOME (TRIGGER EVENT & MISSION) ================= -->
+        <section id="content-home" class="space-y-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Trigger Event (Story/News Box) -->
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                        <div class="flex items-center space-x-2 text-amber-500 mb-4">
+                            <i class="fa-solid fa-lightbulb text-2xl animate-bounce"></i>
+                            <span class="text-sm font-bold tracking-wider uppercase">ปัญหาจุดประกาย (Trigger Event)</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-4 leading-snug">
+                            วิกฤตความอยู่รอดของ "วิสาหกิจชุมชนเกษตรแปรรูปบ้านท่ามะนาว"
+                        </h3>
+                        
+                        <div class="relative rounded-2xl overflow-hidden mb-6 h-64 bg-slate-900 flex items-center justify-center">
+                            <!-- Premium SVG Concept art for Coconut & Automation struggling -->
+                            <svg class="absolute inset-0 w-full h-full opacity-40" viewBox="0 0 800 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="800" height="400" fill="#1e293b"/>
+                                <circle cx="400" cy="200" r="120" fill="#0284c7" fill-opacity="0.3"/>
+                                <path d="M100 350 L200 300 L300 330 L400 280 L500 310 L600 260 L700 290 L800 240 L800 400 L100 400 Z" fill="#0369a1" fill-opacity="0.4"/>
+                                <path d="M0 400 L150 370 L300 390 L450 360 L600 380 L750 350 L800 360 L800 400 L0 400 Z" fill="#0c4a6e" fill-opacity="0.6"/>
+                                <circle cx="400" cy="200" r="8" fill="#e11d48" class="animate-ping"/>
+                                <line x1="200" y1="200" x2="600" y2="200" stroke="#f1f5f9" stroke-opacity="0.2" stroke-dasharray="10 5"/>
+                                <line x1="400" y1="100" x2="400" y2="300" stroke="#f1f5f9" stroke-opacity="0.2" stroke-dasharray="10 5"/>
+                            </svg>
+                            <div class="relative z-10 text-center px-4">
+                                <span class="bg-rose-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-widest mb-3 inline-block">สถานการณ์จำลองระดับพื้นที่</span>
+                                <h4 class="text-xl font-bold text-white mb-2">"ผลผลิตล้นตลาด ต้นทุนพลังงานพุ่ง ขยะเหลือทิ้งไร้ค่า"</h4>
+                                <p class="text-slate-300 text-xs sm:text-sm max-w-lg mx-auto">
+                                    ร่วมวิเคราะห์โจทย์ปัญหาจากผู้ประกอบการท้องถิ่น เพื่อนำองค์ความรู้ ปวส. มาออกแบบสิ่งประดิษฐ์หรือระบบจัดการอัจฉริยะ
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="prose prose-slate max-w-none text-slate-600 space-y-4 leading-relaxed">
+                            <p>
+                                ณ <strong>"วิสาหกิจชุมชนแปรรูปผลผลิตทางการเกษตรบ้านท่ามะนาว"</strong> ซึ่งเป็นแหล่งแปรรูปผลไม้และผลผลิตในท้องถิ่นที่สำคัญ ลุงสมชาย ประธานกลุ่มวิสาหกิจ กำลังเผชิญกับวิกฤตครั้งใหญ่ที่ส่งผลกระทบต่อนักศึกษาฝึกงานและชาวบ้านทุกคนในชุมชน
+                            </p>
+                            <p class="border-l-4 border-brand-500 pl-4 bg-slate-50 py-2 italic font-medium text-slate-700">
+                                "ปีนี้ผลไม้ล้นตลาด ราคาตกต่ำลงมาก กลุ่มเราพยายามแปรรูปเพิ่มมูลค่าเป็นแยมและผลไม้อบแห้ง แต่ค่าไฟของเครื่องอบและตู้แช่แข็งกลับพุ่งสูงเกือบสองเท่า แถมกระบวนการคัดแยกผลผลิตและสับปอกยังล่าช้าเพราะพึ่งพาแรงงานคนเป็นหลัก ยิ่งไปกว่านั้น เปลือกผลไม้และของเหลือทิ้งจากการแปรรูปวันละหลายสิบกิโลกรัมกำลังส่งกลิ่นเหม็นรบกวนชุมชนและไม่มีที่กำจัดอย่างถูกวิธี..."
+                            </p>
+                            <p>
+                                หากเหตุการณ์นี้ยังดำเนินต่อไป วิสาหกิจชุมชนแห่งนี้อาจต้องปิดตัวลงในอีกไม่กี่เดือนข้างหน้า ส่งผลให้เกษตรกรไม่มีที่รับซื้อผลผลิต และคนในชุมชนต้องตกงาน ลุงสมชายจึงตัดสินใจเดินทางมายังวิทยาลัยเทคนิคเพื่อขอความช่วยเหลือจากนักศึกษาชั้น ปวส.2 ที่มีความเชี่ยวชาญด้านวิชาชีพและเทคโนโลยีให้ช่วยหาทางออก!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Student Mission Card -->
+                <div class="space-y-6">
+                    <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-24 h-24 bg-brand-50 rounded-bl-full -z-0 flex items-start justify-end p-4">
+                            <i class="fa-solid fa-bullseye text-brand-500 text-2xl"></i>
+                        </div>
+                        <div class="relative z-10">
+                            <span class="text-xs font-bold text-brand-600 uppercase tracking-widest block mb-2">ภารกิจของคุณ (Your Mission)</span>
+                            <h3 class="text-xl font-bold text-slate-900 mb-4">ปลดล็อกวิกฤตด้วยเทคโนโลยีและการจัดการเชิงนวัตกรรม</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                                ในฐานะที่นักศึกษาเป็น <strong>ว่าที่บัณฑิตสายวิชาชีพ ปวส.2</strong> นักศึกษาและทีมงานจะต้องสวมบทบาทเป็น "ทีมวิศวกรและนักพัฒนานวัตกรรม" เพื่อรับผิดชอบภารกิจดังต่อไปนี้:
+                            </p>
+                            
+                            <ul class="space-y-3.5 text-xs sm:text-sm text-slate-700">
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-circle-check text-brand-500 mt-1 mr-2.5 shrink-0"></i>
+                                    <span><strong>วิเคราะห์ปัญหา:</strong> หาสาเหตุรากเหง้า (Root Cause) ของปัญหาการผลิต พลังงาน และขยะ</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-circle-check text-brand-500 mt-1 mr-2.5 shrink-0"></i>
+                                    <span><strong>ออกแบบโครงงานแก้ปัญหาจริง:</strong> พัฒนาแนวคิดสิ่งประดิษฐ์ ระบบโปรแกรม หรือกระบวนการแก้ปัญหาเชิงประยุกต์</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-circle-check text-brand-500 mt-1 mr-2.5 shrink-0"></i>
+                                    <span><strong>คำนวณความคุ้มค่า:</strong> ออกแบบงบประมาณและผลลัพธ์ที่ช่วยชุมชนเพิ่มรายได้หรือลดรายจ่ายได้อย่างมีนัยสำคัญ</span>
+                                </li>
+                            </ul>
+
+                            <div class="mt-8 bg-brand-50 border border-brand-100 p-4 rounded-xl">
+                                <div class="flex items-center space-x-2 text-brand-800 font-bold text-xs mb-1">
+                                    <i class="fa-solid fa-info-circle"></i>
+                                    <span>คำแนะนำจากโค้ช</span>
+                                </div>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    เลือกประยุกต์ใช้ทักษะตามสาขาวิชาของนักศึกษา เช่น ไฟฟ้ากำลัง, เครื่องกล, เทคโนโลยีสารสนเทศ, การบัญชี, หรืออุตสาหกรรมเกษตร เพื่อสร้างโครงงานที่สมจริงที่สุด
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Call to Action button to go to next step -->
+                    <button onclick="switchTab('resources')" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold py-4 px-6 rounded-xl shadow-lg shadow-brand-500/20 hover:shadow-brand-500/30 transform hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-center space-x-2">
+                        <span>เริ่มขั้นตอนที่ 2: ค้นคว้าข้อมูลเพื่อแก้ปัญหา</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 2: RESOURCES ================= -->
+        <section id="content-resources" class="hidden space-y-8">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                <div class="flex items-center space-x-2 text-brand-600 mb-6">
+                    <i class="fa-solid fa-book-bookmark text-2xl"></i>
+                    <h3 class="text-xl font-bold">แหล่งข้อมูล & สื่อวิดีโอเพื่อการศึกษาค้นคว้า</h3>
+                </div>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-8">
+                    เพื่อช่วยให้นักศึกษาออกแบบโครงงานได้อย่างมีหลักการและถูกต้องตามหลักวิชาการ ด้านล่างนี้คือคลังข้อมูล สื่อความรู้ และแนวทางการคิดนวัตกรรมที่จะช่วยตอบโจทย์วิกฤตของบ้านท่ามะนาวได้
+                </p>
+
+                <!-- Resource Categories Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Resource 1: Videos -->
+                    <div class="border border-slate-100 bg-slate-50/50 rounded-2xl p-5 space-y-4">
+                        <div class="bg-rose-100 text-rose-700 p-3 rounded-xl w-fit">
+                            <i class="fa-solid fa-circle-play text-xl"></i>
+                        </div>
+                        <h4 class="text-base font-bold text-slate-900">คลังวิดีโอฝึกอบรมและแนวคิด</h4>
+                        <ul class="space-y-3.5 text-xs text-slate-600">
+                            <li>
+                                <a href="https://www.youtube.com/results?search_query=สิ่งประดิษฐ์คนรุ่นใหม่+อาชีวศึกษา" target="_blank" class="font-semibold text-brand-600 hover:underline flex items-center">
+                                    <i class="fa-brands fa-youtube text-rose-500 mr-2 text-sm"></i>
+                                    แรงบันดาลใจ: สิ่งประดิษฐ์คนรุ่นใหม่ อาชีวศึกษา
+                                </a>
+                                <p class="text-[11px] mt-1 text-slate-400">ชมสุดยอดผลงานสิ่งประดิษฐ์และนวัตกรรมเพื่อสังคมของนักศึกษาอาชีวะทั่วประเทศ</p>
+                            </li>
+                            <li>
+                                <a href="https://www.youtube.com/results?search_query=Design+Thinking+ภาษาไทย" target="_blank" class="font-semibold text-brand-600 hover:underline flex items-center">
+                                    <i class="fa-brands fa-youtube text-rose-500 mr-2 text-sm"></i>
+                                    การคิดเชิงออกแบบ (Design Thinking) เพื่อชุมชน
+                                </a>
+                                <p class="text-[11px] mt-1 text-slate-400">เข้าใจปัญหาอย่างลึกซึ้งและกระบวนการพัฒนาผลงานที่ตอบโจทย์ผู้ใช้จริง</p>
+                            </li>
+                            <li>
+                                <a href="https://www.youtube.com/results?search_query=ระบบอบแห้งพลังงานแสงอาทิตย์+วิสาหกิจชุมชน" target="_blank" class="font-semibold text-brand-600 hover:underline flex items-center">
+                                    <i class="fa-brands fa-youtube text-rose-500 mr-2 text-sm"></i>
+                                    นวัตกรรมการอบแห้งและพลังงานชีวมวล
+                                </a>
+                                <p class="text-[11px] mt-1 text-slate-400">เทคโนโลยีทางเลือกเพื่อลดต้นทุนค่าพลังงานสำหรับโรงงานแปรรูปเกษตรขนาดเล็ก</p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Resource 2: Technologies to Consider -->
+                    <div class="border border-slate-100 bg-slate-50/50 rounded-2xl p-5 space-y-4">
+                        <div class="bg-teal-100 text-teal-700 p-3 rounded-xl w-fit">
+                            <i class="fa-solid fa-microchip text-xl"></i>
+                        </div>
+                        <h4 class="text-base font-bold text-slate-900">เทคโนโลยีและแนวทางแก้ไขที่แนะนำ</h4>
+                        <div class="space-y-3.5">
+                            <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm">
+                                <span class="bg-teal-50 text-teal-700 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">สายวิศวกรรม/ช่างอุตสาหกรรม</span>
+                                <h5 class="text-xs font-bold text-slate-800 mt-1">เครื่องจักรทุ่นแรงและการอบแห้งไฮบริด</h5>
+                                <p class="text-[11px] text-slate-500 mt-1">
+                                    ออกแบบเครื่องหั่นสับระบบกึ่งอัตโนมัติ หรือโดมพาราโบลาอัจฉริยะร่วมกับเซ็นเซอร์วัดความชื้นควบคุมด้วยไมโครคอนโทรลเลอร์
+                                </p>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl border border-slate-100 shadow-sm">
+                                <span class="bg-amber-50 text-amber-700 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">สายบริหารธุรกิจ/การบัญชี/การตลาด</span>
+                                <h5 class="text-xs font-bold text-slate-800 mt-1">โมเดลธุรกิจ Zero-Waste & แพลตฟอร์มขายตรง</h5>
+                                <p class="text-[11px] text-slate-500 mt-1">
+                                    วางแผนการบัญชีต้นทุนการผลิต, ออกแบบบรรจุภัณฑ์รักษ์โลก และสร้างแพลตฟอร์มอีคอมเมิร์ซท้องถิ่นในการระบายสินค้าล้นตลาด
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resource 3: Methodology -->
+                    <div class="border border-slate-100 bg-slate-50/50 rounded-2xl p-5 space-y-4">
+                        <div class="bg-indigo-100 text-indigo-700 p-3 rounded-xl w-fit">
+                            <i class="fa-solid fa-file-invoice text-xl"></i>
+                        </div>
+                        <h4 class="text-base font-bold text-slate-900">คู่มือและขั้นตอนการเขียนโครงงาน ปวส.</h4>
+                        <div class="space-y-2.5 text-xs text-slate-600">
+                            <div class="flex items-center space-x-2">
+                                <i class="fa-solid fa-file-pdf text-rose-500"></i>
+                                <span class="font-medium text-slate-700">โครงสร้างบทนำและการระบุปัญหา (บทที่ 1)</span>
+                            </div>
+                            <p class="text-[11px] pl-6 text-slate-400">สอนวิธีการเขียนวัตถุประสงค์ ขอบเขตของโครงงาน และประโยชน์ที่คาดว่าจะได้รับ</p>
+                            
+                            <div class="flex items-center space-x-2 mt-2">
+                                <i class="fa-solid fa-file-pdf text-rose-500"></i>
+                                <span class="font-medium text-slate-700">การศึกษาทฤษฎีและงานวิจัยที่เกี่ยวข้อง (บทที่ 2)</span>
+                            </div>
+                            <p class="text-[11px] pl-6 text-slate-400">การอ้างอิงแหล่งข้อมูลวิชาการที่น่าเชื่อถือ คลังสิทธิบัตร และสิ่งประดิษฐ์ที่ใกล้เคียง</p>
+                            
+                            <div class="flex items-center space-x-2 mt-2">
+                                <i class="fa-solid fa-file-word text-blue-500"></i>
+                                <span class="font-medium text-slate-700">ดาวน์โหลด: เทมเพลตเสนอข้อเสนอโครงงาน (Proposal Template)</span>
+                            </div>
+                            <p class="text-[11px] pl-6 text-slate-400">แบบฟอร์มเอกสารอย่างเป็นทางการสำหรับขออนุมัติจัดตั้งวิชาโครงงาน</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Info Quiz Segment -->
+                <div class="mt-8 p-6 bg-slate-50 rounded-2xl border border-slate-200">
+                    <h4 class="text-base font-bold text-slate-900 mb-3 flex items-center">
+                        <i class="fa-solid fa-circle-question text-brand-600 mr-2"></i>
+                        จุดเช็คพอยต์ความคิด: คุณเข้าใจสาเหตุของปัญหาบ้านท่ามะนาวดีพอหรือยัง?
+                    </h4>
+                    <p class="text-xs text-slate-500 mb-4">ลองคลิกเพื่อตอบคำถามวิเคราะห์รากเหง้าปัญหาก่อนข้ามไปสู่การแก้ปัญหา</p>
+                    
+                    <div class="space-y-3">
+                        <button onclick="toggleAnswer('ans1')" class="w-full text-left p-3.5 bg-white hover:bg-slate-100 rounded-xl border border-slate-200 transition-all duration-200 flex justify-between items-center text-xs sm:text-sm font-medium text-slate-700">
+                            <span>คำถาม: ปัญหาหลักของกลุ่มวิสาหกิจบ้านท่ามะนาวสามารถจัดหมวดหมู่ได้อย่างไร?</span>
+                            <i class="fa-solid fa-chevron-down text-slate-400"></i>
+                        </button>
+                        <div id="ans1" class="hidden p-4 bg-white border border-t-0 border-slate-200 rounded-b-xl -mt-3 text-xs text-slate-600 leading-relaxed">
+                            <strong>คำเฉลย/แนวทางวิเคราะห์:</strong> ปัญหาแบ่งออกเป็น 3 มิติหลัก ได้แก่: 
+                            <ol class="list-decimal pl-5 mt-2 space-y-1">
+                                <li><strong>มิติด้านพลังงานและต้นทุน:</strong> ค่าไฟที่สูงขึ้นมากจากกระบวนการผลิตแปรรูป</li>
+                                <li><strong>มิติด้านประสิทธิภาพ:</strong> ความล่าช้าและผลผลิตเสียหายจากขั้นตอนการทำงานแบบดั้งเดิม (คัดแยก, ปอกหั่น)</li>
+                                <li><strong>มิติด้านสิ่งแวดล้อม:</strong> ปัญหาขยะสดและอินทรีย์เคมีเหลือทิ้งในพื้นที่ซึ่งเริ่มส่งกลิ่นเหม็น</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Buttons Navigation -->
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+                <button onclick="switchTab('home')" class="w-full sm:w-auto bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold py-3 px-6 rounded-xl transition-all duration-200 flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>ย้อนกลับไปหน้าแรก</span>
+                </button>
+                <button onclick="switchTab('discussion')" class="w-full sm:w-auto bg-brand-600 hover:bg-brand-700 text-white font-semibold py-3 px-6 rounded-xl shadow-lg shadow-brand-500/20 hover:shadow-brand-500/30 transform hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-center space-x-2">
+                    <span>ขั้นต่อไป: ระดมความคิดร่วมกับกลุ่ม</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 3: DISCUSSION (FORUM BOARD) ================= -->
+        <section id="content-discussion" class="hidden space-y-8">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                <div class="flex items-center space-x-2 text-brand-600 mb-4">
+                    <i class="fa-solid fa-comments text-2xl"></i>
+                    <h3 class="text-xl font-bold">พื้นที่ระดมสมองและแลกเปลี่ยนแนวคิดแก้ปัญหา (Discussion Board)</h3>
+                </div>
+                <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                    การระดมความคิดเห็นจากหลากหลายมุมมองจะทำให้เกิดแนวทางการทำโครงงานที่เฉียบคมและรอบคอบยิ่งขึ้น มาร่วมแสดงทัศนะ โพสต์แนวทางการแก้ไขปัญหา และเสนอแนะผลงานของเพื่อนร่วมชั้นได้ที่นี่! (ข้อมูลจะบันทึกแบบจำลองในเครื่องของท่านเพื่อใช้งานจริง)
+                </p>
+
+                <!-- Post Submission Form -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 mb-8">
+                    <h4 class="text-sm font-bold text-slate-800 mb-3">แชร์ไอเดียเสนอแนะของคุณ</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">ชื่อผู้เสนอ / กลุ่มโครงงาน</label>
+                            <input type="text" id="post-author" placeholder="เช่น ทีมสมาร์ทช่างไฟ หรือ ชื่อ-นามสกุล" class="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">สาขาวิชา / ชั้นเรียน</label>
+                            <select id="post-major" class="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                                <option value="ไฟฟ้ากำลัง / อิเล็กทรอนิกส์">ไฟฟ้ากำลัง / อิเล็กทรอนิกส์</option>
+                                <option value="ช่างกลโรงงาน / เทคนิคการผลิต">ช่างกลโรงงาน / เทคนิคการผลิต</option>
+                                <option value="เทคโนโลยีสารสนเทศ / คอมพิวเตอร์">เทคโนโลยีสารสนเทศ / คอมพิวเตอร์</option>
+                                <option value="การบัญชี / การตลาด / บริหารธุรกิจ">การบัญชี / การตลาด / บริหารธุรกิจ</option>
+                                <option value="อื่นๆ">อื่นๆ</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">แนวคิดโครงงาน / แนวทางแก้ปัญหาวิกฤต</label>
+                        <textarea id="post-content" rows="3" placeholder="ระบุแนวคิดสิ่งประดิษฐ์ ระบบ หรือแผนงาน เช่น พัฒนาตู้อบแสงอาทิตย์ร่วมกับลมร้อนเสริมด้วยเซ็นเซอร์จับอุณหภูมิ เพื่อลดเวลาและค่าไฟ..." class="w-full bg-white border border-slate-200 rounded-xl p-3 text-xs focus:ring-2 focus:ring-brand-500 focus:outline-none"></textarea>
+                    </div>
+                    <div class="flex justify-end">
+                        <button onclick="addNewPost()" class="bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs py-2.5 px-5 rounded-xl transition-all duration-200 flex items-center space-x-1.5 shadow-md shadow-brand-500/10">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>โพสต์แนวคิดของฉัน</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Feed Header -->
+                <div class="flex justify-between items-center border-b border-slate-200 pb-3 mb-6">
+                    <h4 class="text-sm font-bold text-slate-800">ไอเดียทั้งหมดจากเพื่อนร่วมสถาบัน</h4>
+                    <span id="posts-count" class="bg-brand-100 text-brand-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">0 โพสต์</span>
+                </div>
+
+                <!-- Dynamic Posts Container -->
+                <div id="posts-container" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Dynamic posts injected here -->
+                </div>
+            </div>
+
+            <!-- Footer Buttons Navigation -->
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+                <button onclick="switchTab('resources')" class="w-full sm:w-auto bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold py-3 px-6 rounded-xl transition-all duration-200 flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>ย้อนกลับไปแหล่งเรียนรู้</span>
+                </button>
+                <button onclick="switchTab('proposal')" class="w-full sm:w-auto bg-brand-600 hover:bg-brand-700 text-white font-semibold py-3 px-6 rounded-xl shadow-lg shadow-brand-500/20 hover:shadow-brand-500/30 transform hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-center space-x-2">
+                    <span>ขั้นต่อไป: ร่างข้อเสนอโครงงาน</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 4: PROPOSAL FORM ================= -->
+        <section id="content-proposal" class="hidden space-y-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Project Formulation Form (Left Column) -->
+                <div class="lg:col-span-2 bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+                    <div class="flex items-center space-x-2 text-brand-600 mb-2">
+                        <i class="fa-solid fa-file-signature text-2xl"></i>
+                        <h3 class="text-xl font-bold">ร่างและเสนอโครงงานของคุณ</h3>
+                    </div>
+                    <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-4">
+                        หลังจากศึกษารวบรวมข้อมูลและระดมความคิดแล้ว ให้นักศึกษาเติมข้อมูลจำลองร่างโครงร่างเสนอวิชาโครงงาน ปวส.2 ด้านล่างนี้ เมื่อทำเสร็จระบบจะจัดรูปแบบสวยงามเพื่อให้คุณสามารถคัดลอกหรือจัดพิมพ์ได้!
+                    </p>
+
+                    <!-- Steps within Proposal formulation -->
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">1. ชื่อวิชาการ/ชื่อโครงงาน (ทั้งภาษาไทยและภาษาอังกฤษ)</label>
+                            <input type="text" id="prop-title" placeholder="เช่น โครงงานระบบโรงเรือนอบแห้งพาราโบลาควบคุมด้วยอินเทอร์เน็ตของสรรพสิ่ง (IoT)" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs focus:ring-2 focus:ring-brand-500 focus:bg-white focus:outline-none transition-all">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">2. สาขาวิชาชีพของกลุ่ม</label>
+                                <input type="text" id="prop-major" placeholder="เช่น ไฟฟ้ากำลัง ปวส.2/1 กลุ่ม 2" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs focus:ring-2 focus:ring-brand-500 focus:bg-white focus:outline-none transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">3. อาจารย์ที่ปรึกษาโครงงาน</label>
+                                <input type="text" id="prop-advisor" placeholder="เช่น อาจารย์ประสิทธิ์ พลเมืองดี" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs focus:ring-2 focus:ring-brand-500 focus:bg-white focus:outline-none transition-all">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">4. ปัญหาและมูลเหตุจูงใจ (ทำไมถึงทำโครงงานนี้โดยเชื่อมโยงกับวิกฤตชุมชน)</label>
+                            <textarea id="prop-problem" rows="3" placeholder="อธิบายปัญหา เช่น ชุมชนประสบปัญหาขยะจากเปลือกกล้วยและมะพร้าวสะสม ประกอบกับพึ่งพาโรงอบไฟฟ้าทำให้ต้นทุนพลังงานสูง โครงงานนี้จึงมุ่ง..." class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs focus:ring-2 focus:ring-brand-500 focus:bg-white focus:outline-none transition-all"></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">5. วัตถุประสงค์ของการพัฒนาโครงงาน (ควรมีอย่างน้อย 2 ข้อ)</label>
+                            <textarea id="prop-objectives" rows="2" placeholder="เช่น 1. เพื่อประดิษฐ์และทดสอบระบบเครื่องสับออโตเมติก 2. เพื่อประเมินความพึงพอใจของกลุ่มวิสาหกิจ..." class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs focus:ring-2 focus:ring-brand-500 focus:bg-white focus:outline-none transition-all"></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">6. งบประมาณโดยประมาณ (บาท)</label>
+                                <input type="number" id="prop-budget" placeholder="ระบุจำนวนเงินเป็นตัวเลข เช่น 5000" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs focus:ring-2 focus:ring-brand-500 focus:bg-white focus:outline-none transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">7. ประโยชน์ที่คาดว่าชุมชนจะได้รับ</label>
+                                <input type="text" id="prop-benefits" placeholder="เช่น ลดขยะอินทรีย์ลง 80% และช่วยประหยัดไฟขึ้นปีละ 12,000 บาท" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs focus:ring-2 focus:ring-brand-500 focus:bg-white focus:outline-none transition-all">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center pt-4 border-t border-slate-100">
+                        <button onclick="clearProposal()" class="text-xs text-rose-600 font-semibold hover:underline">
+                            <i class="fa-solid fa-trash-can mr-1"></i> ล้างข้อมูลฟอร์ม
+                        </button>
+                        <button onclick="generateProposalPreview()" class="bg-teal-600 hover:bg-teal-700 text-white font-semibold text-xs py-3 px-6 rounded-xl shadow-md transition-all flex items-center space-x-1.5">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <span>ประมวลผลและสร้างเอกสารตัวอย่าง</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Preview Document Column (Right Column) -->
+                <div class="space-y-6">
+                    <div class="bg-slate-900 rounded-2xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
+                        <span class="text-[10px] font-bold text-teal-400 uppercase tracking-widest block mb-2">Live Preview Area</span>
+                        <h3 class="text-lg font-bold mb-4">หน้าต่างแสดงตัวอย่างข้อเสนอโครงงาน</h3>
+                        
+                        <!-- Empty State or filled document state -->
+                        <div id="proposal-blank-state" class="text-center py-12 space-y-3">
+                            <div class="text-slate-500 text-4xl">
+                                <i class="fa-solid fa-file-invoice animate-pulse"></i>
+                            </div>
+                            <p class="text-xs text-slate-400">กรอกแบบฟอร์มด้านข้าง แล้วกดปุ่มประมวลผลเพื่อดูเอกสารร่างข้อเสนอโครงงานของคุณที่นี่</p>
+                        </div>
+
+                        <!-- Content Document Output (hidden by default) -->
+                        <div id="proposal-document" class="hidden space-y-4 text-xs font-mono text-slate-200 max-h-[480px] overflow-y-auto bg-slate-950 p-4 rounded-xl border border-slate-800">
+                            <div class="text-center border-b border-slate-800 pb-3 mb-3">
+                                <h4 class="font-bold text-sm text-teal-400">แบบร่างข้อเสนอโครงงาน (Proposal)</h4>
+                                <p class="text-[10px] text-slate-500">รายวิชาโครงงาน ระดับ ปวส.2</p>
+                            </div>
+                            
+                            <div>
+                                <span class="text-[10px] text-teal-500 block">ชื่อโครงงาน:</span>
+                                <p id="doc-title" class="font-semibold text-white"></p>
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <span class="text-[10px] text-teal-500 block">สาขาวิชาชีพ:</span>
+                                    <p id="doc-major" class="text-white"></p>
+                                </div>
+                                <div>
+                                    <span class="text-[10px] text-teal-500 block">อาจารย์ที่ปรึกษา:</span>
+                                    <p id="doc-advisor" class="text-white"></p>
+                                </div>
+                            </div>
+
+                            <div>
+                                <span class="text-[10px] text-teal-500 block">ปัญหาที่พบ & มูลเหตุวิเคราะห์:</span>
+                                <p id="doc-problem" class="text-slate-300 whitespace-pre-line"></p>
+                            </div>
+
+                            <div>
+                                <span class="text-[10px] text-teal-500 block">วัตถุประสงค์การวิจัย:</span>
+                                <p id="doc-objectives" class="text-slate-300 whitespace-pre-line"></p>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <span class="text-[10px] text-teal-500 block">งบประมาณโครงการ:</span>
+                                    <p id="doc-budget" class="text-white"></p>
+                                </div>
+                                <div>
+                                    <span class="text-[10px] text-teal-500 block">ผลประโยชน์ที่คาดว่าจะได้รับ:</span>
+                                    <p id="doc-benefits" class="text-white"></p>
+                                </div>
+                            </div>
+                            
+                            <div class="pt-3 border-t border-slate-800 flex justify-between gap-2">
+                                <button onclick="copyProposalToClipboard()" class="w-full bg-slate-800 hover:bg-slate-700 text-teal-400 text-[11px] font-semibold py-2 px-3 rounded-lg flex items-center justify-center space-x-1.5 transition-all">
+                                    <i class="fa-solid fa-copy"></i>
+                                    <span>คัดลอกข้อความ</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Buttons Navigation -->
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+                <button onclick="switchTab('discussion')" class="w-full sm:w-auto bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold py-3 px-6 rounded-xl transition-all duration-200 flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>ย้อนกลับไปแลกเปลี่ยนความเห็น</span>
+                </button>
+                <button onclick="switchTab('assessment')" class="w-full sm:w-auto bg-brand-600 hover:bg-brand-700 text-white font-semibold py-3 px-6 rounded-xl shadow-lg shadow-brand-500/20 hover:shadow-brand-500/30 transform hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-center space-x-2">
+                    <span>ขั้นต่อไป: ทบทวนเกณฑ์และการประเมินผล</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 5: ASSESSMENT & RUBRICS ================= -->
+        <section id="content-assessment" class="hidden space-y-8">
+            <!-- Rubric Guide Cards -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+                <div class="flex items-center space-x-2 text-brand-600 mb-2">
+                    <i class="fa-solid fa-award text-2xl"></i>
+                    <h3 class="text-xl font-bold">เกณฑ์การประเมินโครงงาน (Rubrics Assessment)</h3>
+                </div>
+                <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-4">
+                    เพื่อช่วยให้นักศึกษาจัดเตรียมโครงงานให้สมบูรณ์แบบที่สุด ขอให้ตรวจสอบเกณฑ์การประเมินการแก้ปัญหา (Rubrics) สำหรับระดับชั้น ปวส.2 ด้านล่างนี้ ซึ่งเป็นมาตรฐานการให้คะแนนของสถาบันอาชีวศึกษา
+                </p>
+
+                <!-- Rubric Table (Responsive layout) -->
+                <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+                    <table class="min-w-full divide-y divide-slate-200 text-left text-xs sm:text-sm">
+                        <thead class="bg-slate-50 text-slate-700 uppercase">
+                            <tr>
+                                <th scope="col" class="px-4 py-3 sm:px-6 sm:py-4 font-bold">เกณฑ์การพิจารณา</th>
+                                <th scope="col" class="px-4 py-3 sm:px-6 sm:py-4 font-bold text-rose-600">ต้องปรับปรุง (1 คะแนน)</th>
+                                <th scope="col" class="px-4 py-3 sm:px-6 sm:py-4 font-bold text-amber-600">พอใช้ (2 คะแนน)</th>
+                                <th scope="col" class="px-4 py-3 sm:px-6 sm:py-4 font-bold text-emerald-600">ดีเยี่ยม (3 คะแนน)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-slate-600">
+                            <tr>
+                                <td class="px-4 py-3 sm:px-6 sm:py-4 font-bold text-slate-900">1. การระบุปัญหาและวิเคราะห์ (Problem Identification)</td>
+                                <td class="px-4 py-3 sm:px-6 sm:py-4">ระบุปัญหาเพียงผิวเผิน ไม่เชื่อมโยงกับวิกฤตชุมชนที่ได้รับโจทย์</td>
+                                <td class="px-4 py-3 sm:px-6 sm:py-4">ระบุปัญหาได้ดี มีการเชื่อมโยงแต่ยังไม่ระบุถึงรากเหง้าสาเหตุหลัก</td>
+                                <td class="px-4 py-3 sm:px-6 sm:py-4 bg-emerald-50/20">ระบุปัญหาได้อย่างชัดเจน แยกแยะสาเหตุ ความเสียหาย และมิติของปัญหาได้ครบถ้วน</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 sm:px-6 sm:py-4 font-bold text-slate-900">2. นวัตกรรมและการออกแบบ (Innovation & Design)</td>
+                                <td class="px-4 py-3 sm:px-6 sm:py-4">คัดลอกรูปแบบเดิมทั้งหมด ข้อมูลล้าสมัยหรือทำงานไม่ได้จริง</td>
+                                <td class="px-4 py-3 sm:px-6 sm:py-4">ประยุกต์ใช้สิ่งประดิษฐ์ที่มีอยู่แล้ว มีการเพิ่มเซ็นเซอร์หรือฟังก์ชันเสริมทั่วไป</td>
+                                <td class="px-4 py-3 sm:px-6 sm:py-4 bg-emerald-50/20">มีความแปลกใหม่ สร้างสรรค์ หรือออกแบบระบบที่มีความล้ำหน้าและเหมาะกับขีดความสามารถของ ปวส.2</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 sm:px-6 sm:py-4 font-bold text-slate-900">3. ความเป็นไปได้และงบประมาณ (Feasibility & Budgeting)</td>
+                                <td class="px-4 py-3 sm:px-6 sm:py-4">โครงงานใช้งบประมาณสูงเกินตัว หรือไม่ระบุแหล่งที่มารายจ่าย</td>
+                                <td class="px-4 py-3 sm:px-6 sm:py-4">งบประมาณเหมาะสม แต่อธิบายความคุ้มทุนและการประยุกต์ใช้จริงได้ยาก</td>
+                                <td class="px-4 py-3 sm:px-6 sm:py-4 bg-emerald-50/20">งบประมาณมีความสมเหตุสมผลสูงสุด มีแผนผังทัศนะการเงินคุ้มค่าและแก้ปัญหาวิกฤตอย่างยั่งยืน</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Self-Assessment Form with Live Feedback calculation -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+                <div class="flex items-center space-x-2 text-brand-600 mb-2">
+                    <i class="fa-solid fa-clipboard-question text-2xl"></i>
+                    <h3 class="text-xl font-bold">แบบทดสอบประเมินความพร้อมและทบทวนความรู้ด้วยตนเอง</h3>
+                </div>
+                <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-4">
+                    ตอบคำถาม 5 ข้อต่อไปนี้ตามความเป็นจริงของกระบวนการเรียนรู้ของคุณ เพื่อประเมินว่าคุณพร้อมที่จะเริ่มลงมือสร้างสรรค์โครงงานจริงแล้วหรือยัง!
+                </p>
+
+                <!-- Questions inside self-assessment quiz -->
+                <div class="space-y-6">
+                    <!-- Q1 -->
+                    <div class="p-4 bg-slate-50 rounded-xl space-y-3">
+                        <p class="text-xs sm:text-sm font-bold text-slate-900">1. กลุ่มนักศึกษาได้เข้าไปวิเคราะห์ "รากเหง้าปัญหา" ของบ้านท่ามะนาวอย่างชัดเจนแล้วหรือยัง?</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <label class="flex items-center space-x-2 bg-white border border-slate-200 p-3 rounded-lg text-xs cursor-pointer hover:bg-brand-50 hover:border-brand-300">
+                                <input type="radio" name="q1" value="3" class="text-brand-600">
+                                <span>เข้าใจอย่างลึกซึ้งและวิเคราะห์แยกแยะได้</span>
+                            </label>
+                            <label class="flex items-center space-x-2 bg-white border border-slate-200 p-3 rounded-lg text-xs cursor-pointer hover:bg-brand-50 hover:border-brand-300">
+                                <input type="radio" name="q1" value="2" class="text-brand-600">
+                                <span>เข้าใจบางมิติ และกำลังค้นหาข้อมูลเพิ่มเติม</span>
+                            </label>
+                            <label class="flex items-center space-x-2 bg-white border border-slate-200 p-3 rounded-lg text-xs cursor-pointer hover:bg-brand-50 hover:border-brand-300">
+                                <input type="radio" name="q1" value="1" class="text-brand-600">
+                                <span>ยังไม่ได้วิเคราะห์ปัญหาเลย</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="p-4 bg-slate-50 rounded-xl space-y-3">
+                        <p class="text-xs sm:text-sm font-bold text-slate-900">2. นักศึกษาได้ศึกษาและเลือก "เทคโนโลยีหรือกระบวนการวิทยาศาสตร์" ที่เหมาะสมมาใช้ในโครงงานหรือยัง?</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <label class="flex items-center space-x-2 bg-white border border-slate-200 p-3 rounded-lg text-xs cursor-pointer hover:bg-brand-50 hover:border-brand-300">
+                                <input type="radio" name="q2" value="3" class="text-brand-600">
+                                <span>เลือกและมีผลการศึกษาทางทฤษฎีอ้างอิงชัดเจน</span>
+                            </label>
+                            <label class="flex items-center space-x-2 bg-white border border-slate-200 p-3 rounded-lg text-xs cursor-pointer hover:bg-brand-50 hover:border-brand-300">
+                                <input type="radio" name="q2" value="2" class="text-brand-600">
+                                <span>กำลังเลือกอยู่หลายแนวทาง ยังไม่สรุป</span>
+                            </label>
+                            <label class="flex items-center space-x-2 bg-white border border-slate-200 p-3 rounded-lg text-xs cursor-pointer hover:bg-brand-50 hover:border-brand-300">
+                                <input type="radio" name="q2" value="1" class="text-brand-600">
+                                <span>ยังไม่มีไอเดียด้านเทคโนโลยีเลย</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="p-4 bg-slate-50 rounded-xl space-y-3">
+                        <p class="text-xs sm:text-sm font-bold text-slate-900">3. นักศึกษาได้แบ่งปันแนวคิดและแลกเปลี่ยนความคิดเห็นกับเพื่อนในห้องเพื่อพัฒนาโครงงานหรือยัง?</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <label class="flex items-center space-x-2 bg-white border border-slate-200 p-3 rounded-lg text-xs cursor-pointer hover:bg-brand-50 hover:border-brand-300">
+                                <input type="radio" name="q3" value="3" class="text-brand-600">
+                                <span>โพสต์ไอเดียแล้ว และตอบแลกเปลี่ยนข้อเสนอแนะแล้ว</span>
+                            </label>
+                            <label class="flex items-center space-x-2 bg-white border border-slate-200 p-3 rounded-lg text-xs cursor-pointer hover:bg-brand-50 hover:border-brand-300">
+                                <input type="radio" name="q3" value="2" class="text-brand-600">
+                                <span>อ่านโพสต์ผู้อื่นเพื่อเก็บข้อมูลอย่างเดียว</span>
+                            </label>
+                            <label class="flex items-center space-x-2 bg-white border border-slate-200 p-3 rounded-lg text-xs cursor-pointer hover:bg-brand-50 hover:border-brand-300">
+                                <input type="radio" name="q3" value="1" class="text-brand-600">
+                                <span>ยังไม่ได้เข้าสู่กิจกรรมกลุ่มหรือบอร์ดแลกเปลี่ยนเลย</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="p-4 bg-slate-50 rounded-xl space-y-3">
+                        <p class="text-xs sm:text-sm font-bold text-slate-900">4. ข้อมูลและงบประมาณในการจัดทำโครงงานของคุณมีความเป็นไปได้เพียงใด?</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <label class="flex items-center space-x-2 bg-white border border-slate-200 p-3 rounded-lg text-xs cursor-pointer hover:bg-brand-50 hover:border-brand-300">
+                                <input type="radio" name="q4" value="3" class="text-brand-600">
+                                <span>ประเมินความเป็นไปได้จริงทางเศรษฐศาสตร์แล้ว คุ้มค่า</span>
+                            </label>
+                            <label class="flex items-center space-x-2 bg-white border border-slate-200 p-3 rounded-lg text-xs cursor-pointer hover:bg-brand-50 hover:border-brand-300">
+                                <input type="radio" name="q4" value="2" class="text-brand-600">
+                                <span>ยังไม่แน่ใจเรื่องราคาของวัสดุอุปกรณ์ที่แท้จริง</span>
+                            </label>
+                            <label class="flex items-center space-x-2 bg-white border border-slate-200 p-3 rounded-lg text-xs cursor-pointer hover:bg-brand-50 hover:border-brand-300">
+                                <input type="radio" name="q4" value="1" class="text-brand-600">
+                                <span>ยังไม่ได้วางแผนหรือคำนวณราคาใดๆ</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Q5 -->
+                    <div class="p-4 bg-slate-50 rounded-xl space-y-3">
+                        <p class="text-xs sm:text-sm font-bold text-slate-900">5. โครงงานที่คุณออกแบบ ช่วยเหลือวิสาหกิจชุมชนบ้านท่ามะนาวได้อย่างยั่งยืนในระยะยาวหรือไม่?</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <label class="flex items-center space-x-2 bg-white border border-slate-200 p-3 rounded-lg text-xs cursor-pointer hover:bg-brand-50 hover:border-brand-300">
+                                <input type="radio" name="q5" value="3" class="text-brand-600">
+                                <span>ยั่งยืน เพราะมีแผนการดูแลรักษาง่าย ไม่เปลืองงบระยะยาว</span>
+                            </label>
+                            <label class="flex items-center space-x-2 bg-white border border-slate-200 p-3 rounded-lg text-xs cursor-pointer hover:bg-brand-50 hover:border-brand-300">
+                                <input type="radio" name="q5" value="2" class="text-brand-600">
+                                <span>ค่อนข้างยั่งยืน แต่ชุมชนอาจต้องพึ่งผู้เชี่ยวชาญดูแลระบบ</span>
+                            </label>
+                            <label class="flex items-center space-x-2 bg-white border border-slate-200 p-3 rounded-lg text-xs cursor-pointer hover:bg-brand-50 hover:border-brand-300">
+                                <input type="radio" name="q5" value="1" class="text-brand-600">
+                                <span>เน้นแก้ปัญหาเฉพาะหน้า ยังไม่มีเสถียรภาพระยะยาว</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-slate-100">
+                    <button onclick="calculateSelfAssessmentScore()" class="w-full sm:w-auto bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs py-3.5 px-6 rounded-xl transition-all shadow-md">
+                        <i class="fa-solid fa-calculator mr-1"></i> ประมวลคะแนนความพร้อม
+                    </button>
+                    
+                    <!-- Dynamic Diagnostic Score Board -->
+                    <div id="quiz-result" class="hidden w-full sm:w-auto p-4 rounded-xl border flex items-center space-x-3 transition-all duration-300">
+                        <!-- Content generated dynamic on evaluation click -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-4">
+            <p>© 2026 PBL Project Hub - พัฒนาขึ้นโดยความร่วมมือของกลุ่มผู้สอนวิชาโครงงานอาชีวศึกษา</p>
+            <p>เวอร์ชัน 2.4.0 (การประเมินผลแนวปัญหาเป็นฐาน)</p>
+        </div>
+    </footer>
+
+    <script>
+        // Core Tab-switching controller logic
+        function switchTab(tabId) {
+            // Hide all tab screens
+            const screens = ['home', 'resources', 'discussion', 'proposal', 'assessment'];
+            screens.forEach(screen => {
+                const element = document.getElementById(`content-${screen}`);
+                if (element) {
+                    element.classList.add('hidden');
+                }
+                const tabBtn = document.getElementById(`tab-${screen}`);
+                if (tabBtn) {
+                    tabBtn.classList.remove('active-tab');
+                    tabBtn.classList.add('text-slate-600', 'hover:text-brand-600', 'hover:bg-slate-200/50');
+                }
+            });
+
+            // Show selected screen
+            const activeScreen = document.getElementById(`content-${tabId}`);
+            if (activeScreen) {
+                activeScreen.classList.remove('hidden');
+            }
+
+            // Highlighting tab button
+            const activeTabBtn = document.getElementById(`tab-${tabId}`);
+            if (activeTabBtn) {
+                activeTabBtn.classList.add('active-tab');
+                activeTabBtn.classList.remove('text-slate-600', 'hover:text-brand-600', 'hover:bg-slate-200/50');
+            }
+
+            // Scroll view to top smoothly on switch
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Accordion switch helper for checkpoint quiz on page 2
+        function toggleAnswer(id) {
+            const el = document.getElementById(id);
+            if (el.classList.contains('hidden')) {
+                el.classList.remove('hidden');
+            } else {
+                el.classList.add('hidden');
+            }
+        }
+
+        // Dynamic Discussion Feed Simulator with LocalStorage persistence
+        let dbPosts = [
+            {
+                author: "ทีมพลังงานสีเขียว (ปวส.2 แผนกไฟฟ้ากำลัง)",
+                major: "ไฟฟ้ากำลัง / อิเล็กทรอนิกส์",
+                content: "พวกเราเสนอออกแบบ 'ตู้อบแห้งอัจฉริยะระบบไฮบริด' ใช้ไฟฟ้าจากโซลาร์เซลล์ร่วมกับโรงอบแสงอาทิตย์ และควบคุมความชื้นภายในตู้โดยใช้ Arduino ครับ ช่วยประหยัดต้นทุนพลังงานได้เกือบ 100% เลย",
+                date: "2 ชั่วโมงที่แล้ว"
+            },
+            {
+                author: "กลุ่ม Smart-IT ท่ามะนาว",
+                major: "เทคโนโลยีสารสนเทศ / คอมพิวเตอร์",
+                content: "พวกเราจะสร้างแอพพลิเคชันและเว็บบอร์ดค้าขายในชุมชน เพื่อช่วยกระตุ้นช่องทางการขายตรงผลิตภัณฑ์แปรรูปจากชาวบ้าน ไม่ต้องโดนหักเปอร์เซ็นต์พ่อค้าคนกลาง และมีระบบการบัญชีต้นทุนการผลิตแบบง่ายด้วยครับ",
+                date: "5 ชั่วโมงที่แล้ว"
+            }
+        ];
+
+        // Retrieve existing posts from localStorage on initial window load
+        window.onload = function() {
+            const savedPosts = localStorage.getItem('pbl_forum_posts');
+            if (savedPosts) {
+                dbPosts = JSON.parse(savedPosts);
+            }
+            renderPosts();
+        };
+
+        // Render Posts on the page
+        function renderPosts() {
+            const container = document.getElementById('posts-container');
+            const countLabel = document.getElementById('posts-count');
+            
+            if (!container) return;
+            
+            container.innerHTML = "";
+            countLabel.textContent = `${dbPosts.length} โพสต์`;
+
+            dbPosts.forEach((post, index) => {
+                // Color badges based on major
+                let badgeClass = "bg-slate-100 text-slate-800";
+                if (post.major.includes("ไฟฟ้า")) badgeClass = "bg-blue-100 text-blue-800";
+                else if (post.major.includes("ช่างกล")) badgeClass = "bg-orange-100 text-orange-800";
+                else if (post.major.includes("สารสนเทศ")) badgeClass = "bg-indigo-100 text-indigo-800";
+                else if (post.major.includes("บัญชี")) badgeClass = "bg-emerald-100 text-emerald-800";
+
+                const postHtml = `
+                    <div class="bg-white border border-slate-200 rounded-2xl p-5 hover:shadow-md transition-all duration-200 flex flex-col justify-between">
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-start">
+                                <span class="${badgeClass} text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider block">
+                                    ${post.major}
+                                </span>
+                                <span class="text-[10px] text-slate-400">${post.date || 'เมื่อสักครู่'}</span>
+                            </div>
+                            <h5 class="text-sm font-bold text-slate-900">${post.author}</h5>
+                            <p class="text-xs text-slate-600 leading-relaxed">${post.content}</p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 mt-4 flex justify-between items-center text-[11px] text-slate-400">
+                            <button onclick="likePost(${index})" class="hover:text-rose-500 flex items-center space-x-1 transition-colors">
+                                <i class="fa-regular fa-heart"></i>
+                                <span>เห็นด้วยกับแนวคิดนี้</span>
+                            </button>
+                            <span><i class="fa-regular fa-comment-dots mr-1"></i> ร่วมแสดงความคิดเห็น</span>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += postHtml;
+            });
+        }
+
+        // Add new post
+        function addNewPost() {
+            const authorInput = document.getElementById('post-author');
+            const majorInput = document.getElementById('post-major');
+            const contentInput = document.getElementById('post-content');
+
+            if (!authorInput.value.trim() || !contentInput.value.trim()) {
+                showToast("กรุณากรอกชื่อผู้เสนอและรายละเอียดแนวคิดแก้ไขปัญหาด้วยครับ!", "fa-circle-exclamation", "text-amber-400");
+                return;
+            }
+
+            const newPost = {
+                author: authorInput.value.trim(),
+                major: majorInput.value,
+                content: contentInput.value.trim(),
+                date: "เมื่อสักครู่"
+            };
+
+            dbPosts.unshift(newPost);
+            localStorage.setItem('pbl_forum_posts', JSON.stringify(dbPosts));
+            
+            // Render feed again
+            renderPosts();
+
+            // Reset Form fields
+            authorInput.value = "";
+            contentInput.value = "";
+
+            showToast("เพิ่มโพสต์ไอเดียระดมสมองของคุณลงบอร์ดเรียบร้อยแล้ว!", "fa-circle-check", "text-emerald-400");
+        }
+
+        // Like Simulator
+        function likePost(index) {
+            showToast(`คุณถูกใจแนวคิดของ ${dbPosts[index].author} เรียบร้อยแล้ว`, "fa-heart", "text-rose-500");
+        }
+
+        // Toast controller helper
+        function showToast(message, iconClass = "fa-circle-check", iconColorClass = "text-emerald-400") {
+            const toast = document.getElementById('toast');
+            const msg = document.getElementById('toast-message');
+            const icon = document.getElementById('toast-icon');
+
+            msg.textContent = message;
+            icon.className = `fa-solid ${iconClass} ${iconColorClass} text-lg`;
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Proposal Draft Generation Generator
+        function generateProposalPreview() {
+            const title = document.getElementById('prop-title').value.trim();
+            const major = document.getElementById('prop-major').value.trim();
+            const advisor = document.getElementById('prop-advisor').value.trim();
+            const problem = document.getElementById('prop-problem').value.trim();
+            const objectives = document.getElementById('prop-objectives').value.trim();
+            const budget = document.getElementById('prop-budget').value.trim();
+            const benefits = document.getElementById('prop-benefits').value.trim();
+
+            if (!title || !major || !problem || !objectives) {
+                showToast("กรุณากรอกข้อมูลในหัวข้อหลักให้ครบถ้วนเพื่อทำการจัดเอกสารเสนอโครงงาน", "fa-circle-exclamation", "text-amber-400");
+                return;
+            }
+
+            // Map data to the document preview board
+            document.getElementById('doc-title').textContent = title;
+            document.getElementById('doc-major').textContent = major || "ไม่ระบุสาขา";
+            document.getElementById('doc-advisor').textContent = advisor || "อาจารย์สิริชัย พรหมรัตน์ (ตัวแทนสมมุติ)";
+            document.getElementById('doc-problem').textContent = problem;
+            document.getElementById('doc-objectives').textContent = objectives;
+            document.getElementById('doc-budget').textContent = budget ? `${Number(budget).toLocaleString()} บาท` : "ไม่ได้ระบุ";
+            document.getElementById('doc-benefits').textContent = benefits || "เพื่อแก้ปัญหาสู่การเรียนรู้ที่ยั่งยืน";
+
+            // Show document area
+            document.getElementById('proposal-blank-state').classList.add('hidden');
+            document.getElementById('proposal-document').classList.remove('hidden');
+
+            showToast("ประมวลผลร่างเอกสารข้อเสนอเสร็จสมบูรณ์แล้ว!", "fa-file-circle-check", "text-teal-400");
+        }
+
+        // Copy Proposal to text
+        function copyProposalToClipboard() {
+            const title = document.getElementById('doc-title').textContent;
+            const major = document.getElementById('doc-major').textContent;
+            const advisor = document.getElementById('doc-advisor').textContent;
+            const problem = document.getElementById('doc-problem').textContent;
+            const objectives = document.getElementById('doc-objectives').textContent;
+            const budget = document.getElementById('doc-budget').textContent;
+            const benefits = document.getElementById('doc-benefits').textContent;
+
+            const textToCopy = `ร่างโครงร่างโครงงานวิชาการ (ปวส.2)
+=====================================
+ชื่อโครงงาน: ${title}
+สาขาวิชาชีพ: ${major}
+อาจารย์ที่ปรึกษา: ${advisor}
+
+ปัญหาและมูลเหตุวิเคราะห์: 
+${problem}
+
+วัตถุประสงค์การวิจัย:
+${objectives}
+
+งบประมาณ: ${budget}
+ผลลัพธ์ที่คาดว่าจะได้รับ: ${benefits}`;
+
+            const dummy = document.createElement("textarea");
+            document.body.appendChild(dummy);
+            dummy.value = textToCopy;
+            dummy.select();
+            document.execCommand("copy");
+            document.body.removeChild(dummy);
+
+            showToast("คัดลอกร่างข้อความข้อเสนอโครงงานลงในคลิปบอร์ดแล้ว!", "fa-copy", "text-brand-400");
+        }
+
+        // Clear proposal forms
+        function clearProposal() {
+            document.getElementById('prop-title').value = "";
+            document.getElementById('prop-major').value = "";
+            document.getElementById('prop-advisor').value = "";
+            document.getElementById('prop-problem').value = "";
+            document.getElementById('prop-objectives').value = "";
+            document.getElementById('prop-budget').value = "";
+            document.getElementById('prop-benefits').value = "";
+
+            document.getElementById('proposal-blank-state').classList.remove('hidden');
+            document.getElementById('proposal-document').classList.add('hidden');
+
+            showToast("ล้างประวัติการกรอกและเอกสารตัวอย่างเสร็จสิ้น", "fa-eraser", "text-slate-400");
+        }
+
+        // Self-assessment checker & diagnostic report calculator
+        function calculateSelfAssessmentScore() {
+            const q1 = document.querySelector('input[name="q1"]:checked');
+            const q2 = document.querySelector('input[name="q2"]:checked');
+            const q3 = document.querySelector('input[name="q3"]:checked');
+            const q4 = document.querySelector('input[name="q4"]:checked');
+            const q5 = document.querySelector('input[name="q5"]:checked');
+
+            if (!q1 || !q2 || !q3 || !q4 || !q5) {
+                showToast("กรุณาตอบคำถามวัดความพร้อมให้ครบทั้ง 5 ข้อด้วยครับ!", "fa-triangle-exclamation", "text-amber-500");
+                return;
+            }
+
+            const totalScore = Number(q1.value) + Number(q2.value) + Number(q3.value) + Number(q4.value) + Number(q5.value);
+            const maxScore = 15;
+
+            const resultBox = document.getElementById('quiz-result');
+            resultBox.classList.remove('hidden');
+
+            let feedbackTitle = "";
+            let feedbackText = "";
+            let colorClasses = "";
+
+            if (totalScore >= 13) {
+                feedbackTitle = "ยอดเยี่ยมมาก! พร้อมเริ่มพัฒนาโครงงานจริง";
+                feedbackText = "คุณมีความเข้าใจปัญหาอย่างกระจ่างแจ้ง ออกแบบได้อย่างสร้างสรรค์ แนะนำให้นำร่างข้อเสนอคุยกับอาจารย์ที่ปรึกษาโครงงานเพื่ออนุมัติได้ทันที!";
+                colorClasses = "bg-emerald-50 text-emerald-800 border-emerald-200";
+            } else if (totalScore >= 9) {
+                feedbackTitle = "ดีพอใช้! โครงร่างมีความชัดเจนเบื้องต้น";
+                feedbackText = "ความพร้อมของคุณอยู่ในเกณฑ์น่าพึงพอใจ แต่ควรทบทวนหรือลงพื้นที่วิเคราะห์ปัญหาเชิงลึกกับชุมชนเพิ่มเติม รวมถึงปรับระบบงบประมาณให้สมจริงขึ้น";
+                colorClasses = "bg-amber-50 text-amber-800 border-amber-200";
+            } else {
+                feedbackTitle = "ต้องปรับปรุงและวางแผนเพิ่มเติม";
+                feedbackText = "คุณอาจจะพึ่งเริ่มต้นกระบวนการกลุ่มหรือยังไม่เข้าใจรากเหง้าปัญหา แนะนำให้ย้อนกลับไปศึกษาในส่วนแหล่งข้อมูลที่ 2 และปรึกษารวมกลุ่มคิดนวัตกรรมใหม่";
+                colorClasses = "bg-rose-50 text-rose-800 border-rose-200";
+            }
+
+            resultBox.className = `p-4 rounded-xl border flex flex-col sm:flex-row items-center sm:items-start space-y-2 sm:space-y-0 sm:space-x-3 transition-all duration-300 w-full ${colorClasses}`;
+            resultBox.innerHTML = `
+                <div class="text-3xl font-extrabold p-2 bg-white/60 rounded-lg shrink-0">${totalScore}/15</div>
+                <div>
+                    <h5 class="text-xs sm:text-sm font-bold">${feedbackTitle}</h5>
+                    <p class="text-[11px] sm:text-xs leading-relaxed mt-1 opacity-90">${feedbackText}</p>
+                </div>
+            `;
+
+            showToast(`ประเมินผลเสร็จสิ้น! คุณได้คะแนนความพร้อม ${totalScore} คะแนน`, "fa-calculator", "text-blue-400");
+        }
+    </script>
+</body>
+</html>
